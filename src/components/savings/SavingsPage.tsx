@@ -45,10 +45,10 @@ export const SavingsPage: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-finora-textPrimary">
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
             Target Tabungan
           </h2>
-          <p className="text-xs sm:text-sm text-finora-textSecondary mt-1">
+          <p className="text-xs sm:text-sm text-slate-600 mt-1">
             Wujudkan impian dan rencanakan tabungan masa depanmu secara terarah
           </p>
         </div>
@@ -65,55 +65,55 @@ export const SavingsPage: React.FC = () => {
 
       {/* Summary Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="card card-hover p-5">
+        <div className="bg-white rounded-xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition-all">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-semibold uppercase text-finora-textSecondary tracking-wider">
+            <span className="text-xs font-semibold uppercase text-slate-600 tracking-wider">
               Total Target Tabungan
             </span>
-            <div className="w-8 h-8 rounded-lg bg-finora-purpleLight text-finora-purple flex items-center justify-center dark:bg-finora-purple-light">
+            <div className="w-8 h-8 rounded-lg bg-purple-100 text-purple-600 flex items-center justify-center">
               <Target className="w-4 h-4" />
             </div>
           </div>
-          <h3 className="text-xl sm:text-2xl font-bold text-finora-textPrimary">
+          <h3 className="text-xl sm:text-2xl font-bold text-slate-900">
             {formatIDR(totalTarget)}
           </h3>
-          <p className="text-xs text-finora-textSecondary mt-1">
+          <p className="text-xs text-slate-600 mt-1">
             Dari {savingsGoals.length} target impian aktif
           </p>
         </div>
 
-        <div className="card card-hover p-5">
+        <div className="bg-white rounded-xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition-all">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-semibold uppercase text-finora-textSecondary tracking-wider">
+            <span className="text-xs font-semibold uppercase text-slate-600 tracking-wider">
               Total Dana Terkumpul
             </span>
-            <div className="w-8 h-8 rounded-lg bg-finora-greenLight text-finora-green flex items-center justify-center dark:bg-finora-green-light">
+            <div className="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center">
               <Coins className="w-4 h-4" />
             </div>
           </div>
-          <h3 className="text-xl sm:text-2xl font-bold text-finora-green">
+          <h3 className="text-xl sm:text-2xl font-bold text-emerald-600">
             {formatIDR(totalCollected)}
           </h3>
-          <p className="text-xs text-finora-textSecondary mt-1">
+          <p className="text-xs text-slate-600 mt-1">
             Virtual savings progress
           </p>
         </div>
 
-        <div className="card card-hover p-5">
+        <div className="bg-white rounded-xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition-all">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-semibold uppercase text-finora-textSecondary tracking-wider">
+            <span className="text-xs font-semibold uppercase text-slate-600 tracking-wider">
               Rata-rata Pencapaian
             </span>
-            <div className="w-8 h-8 rounded-lg bg-finora-lightBlue text-finora-primary flex items-center justify-center dark:bg-finora-light-blue">
+            <div className="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center">
               <CheckCircle2 className="w-4 h-4" />
             </div>
           </div>
-          <h3 className="text-xl sm:text-2xl font-bold text-finora-primary">
+          <h3 className="text-xl sm:text-2xl font-bold text-blue-600">
             {overallProgress}%
           </h3>
-          <div className="w-full bg-finora-border rounded-full h-2 mt-2">
+          <div className="w-full bg-slate-200 rounded-full h-2 mt-2">
             <div
-              className="bg-finora-primary h-2 rounded-full transition-all duration-500"
+              className="bg-blue-600 h-2 rounded-full transition-all duration-500"
               style={{ width: `${Math.min(100, overallProgress)}%` }}
             />
           </div>
@@ -142,11 +142,11 @@ export const SavingsPage: React.FC = () => {
             return (
               <div
                 key={goal.id}
-                className="card card-hover p-5 sm:p-6 flex flex-col justify-between relative overflow-hidden"
+                className="bg-white rounded-xl p-5 sm:p-6 border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between relative overflow-hidden"
               >
                 {/* Top indicator ribbon if completed */}
                 {isCompleted && (
-                  <div className="absolute top-0 right-0 bg-finora-green text-white text-[10px] font-bold px-3 py-1 rounded-bl-xl shadow-sm flex items-center gap-1">
+                  <div className="absolute top-0 right-0 bg-emerald-600 text-white text-[10px] font-bold px-3 py-1 rounded-bl-xl shadow-sm flex items-center gap-1">
                     <CheckCircle2 className="w-3 h-3" />
                     Target Tercapai!
                   </div>
@@ -155,11 +155,11 @@ export const SavingsPage: React.FC = () => {
                 <div>
                   <div className="flex items-start justify-between gap-3 mb-3">
                     <div>
-                      <h4 className="text-base sm:text-lg font-bold text-finora-textPrimary">
+                      <h4 className="text-base sm:text-lg font-bold text-slate-900">
                         {goal.title}
                       </h4>
                       {goal.notes && (
-                        <p className="text-xs text-finora-textSecondary mt-0.5 line-clamp-1">
+                        <p className="text-xs text-slate-600 mt-0.5 line-clamp-1">
                           {goal.notes}
                         </p>
                       )}
@@ -167,53 +167,53 @@ export const SavingsPage: React.FC = () => {
                   </div>
 
                   {/* Amounts */}
-                  <div className="bg-finora-bgTeritary p-3.5 rounded-xl border border-finora-border mb-4">
+                  <div className="bg-slate-100 p-3.5 rounded-xl border border-slate-200 mb-4">
                     <div className="flex items-baseline justify-between mb-1">
                       <div>
-                        <span className="text-[11px] font-medium text-finora-textSecondary block">
+                        <span className="text-[11px] font-medium text-slate-600 block">
                           Terkumpul
                         </span>
-                        <span className="text-base sm:text-lg font-bold text-finora-purple">
+                        <span className="text-base sm:text-lg font-bold text-purple-600">
                           {formatIDR(goal.currentAmount)}
                         </span>
                       </div>
                       <div className="text-right">
-                        <span className="text-[11px] font-medium text-finora-textSecondary block">
+                        <span className="text-[11px] font-medium text-slate-600 block">
                           Target Akhir
                         </span>
-                        <span className="text-xs sm:text-sm font-semibold text-finora-textPrimary">
+                        <span className="text-xs sm:text-sm font-semibold text-slate-900">
                           {formatIDR(goal.targetAmount)}
                         </span>
                       </div>
                     </div>
 
                     {/* Progress Bar */}
-                    <div className="w-full bg-finora-border rounded-full h-3 overflow-hidden mt-2">
+                    <div className="w-full bg-slate-200 rounded-full h-3 overflow-hidden mt-2">
                       <div
-                        className="bg-finora-purple h-full rounded-full transition-all duration-500"
+                        className="bg-purple-600 h-full rounded-full transition-all duration-500"
                         style={{ width: `${progress}%` }}
                       />
                     </div>
 
                     <div className="flex justify-between items-center text-xs font-semibold mt-2">
-                      <span className="text-finora-purple">Progres: {progress}%</span>
-                      <span className="text-finora-textSecondary font-normal">
-                        Kurang: <strong className="text-finora-textPrimary">{formatIDR(remainingToSave)}</strong>
+                      <span className="text-purple-600">Progres: {progress}%</span>
+                      <span className="text-slate-600 font-normal">
+                        Kurang: <strong className="text-slate-900">{formatIDR(remainingToSave)}</strong>
                       </span>
                     </div>
                   </div>
 
                   {/* Deadline date */}
                   {goal.targetDate && (
-                    <div className="flex items-center gap-1.5 text-xs text-finora-textSecondary mb-4">
-                      <Calendar className="w-3.5 h-3.5 text-finora-textMuted" />
+                    <div className="flex items-center gap-1.5 text-xs text-slate-600 mb-4">
+                      <Calendar className="w-3.5 h-3.5 text-slate-400" />
                       <span>Target Tanggal: <strong>{formatDateID(goal.targetDate)}</strong></span>
                     </div>
                   )}
                 </div>
 
                 {/* Card Actions */}
-                <div className="flex items-center justify-between gap-2 pt-3 border-t border-finora-border mt-2">
+                <div className="flex items-center justify-between gap-2 pt-3 border-t border-slate-200 mt-2">
                   <Button
                     type="button"
                     variant="secondary"
@@ -227,14 +227,14 @@ export const SavingsPage: React.FC = () => {
                   <div className="flex items-center gap-1">
                     <button
                       onClick={() => handleEdit(goal)}
-                      className="p-1.5 text-finora-textMuted hover:text-finora-primary hover:bg-finora-lightBlue dark:hover:bg-finora-bgTeritary rounded-lg transition-colors"
+                      className="p-1.5 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
                       title="Edit Target"
                     >
                       <Edit3 className="w-4 h-4" />
                     </button>
                     <button
                       onClick={() => setGoalToDelete(goal)}
-                      className="p-1.5 text-finora-textMuted hover:text-finora-red hover:bg-finora-redLight dark:hover:bg-finora-bgTeritary rounded-lg transition-colors"
+                      className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
                       title="Hapus Target"
                     >
                       <Trash2 className="w-4 h-4" />

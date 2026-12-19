@@ -3,67 +3,10 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    /* Light mode (default) */
-    --finora-primary: 37, 99, 235;
-    --finora-primary-dark: 29, 78, 216;
-    --finora-primary-light: 59, 130, 246;
-    --finora-dark-blue: 20, 44, 83;
-    --finora-dark-blue-hover: 15, 34, 66;
-    --finora-light-blue: 239, 246, 255;
-    --finora-green: 22, 163, 74;
-    --finora-green-light: 220, 252, 231;
-    --finora-red: 220, 38, 38;
-    --finora-red-light: 254, 226, 226;
-    --finora-orange: 245, 158, 11;
-    --finora-orange-light: 254, 243, 199;
-    --finora-purple: 147, 51, 234;
-    --finora-purple-light: 243, 232, 255;
-    --finora-bg: 245, 247, 252;
-    --finora-bg-secondary: 255, 255, 255;
-    --finora-bg-tertiary: 241, 245, 249;
-    --finora-text-primary: 23, 37, 84;
-    --finora-text-secondary: 100, 116, 139;
-    --finora-text-muted: 148, 163, 184;
-    --finora-border: 226, 232, 240;
-    --finora-border-strong: 203, 213, 225;
-    --finora-shadow-soft: 0 4px 20px -2px rgba(20, 44, 83, 0.06), 0 2px 6px -1px rgba(20, 44, 83, 0.04);
-    --finora-shadow-soft-lg: 0 10px 25px -3px rgba(20, 44, 83, 0.08), 0 4px 10px -2px rgba(20, 44, 83, 0.05);
-  }
-
-  .dark {
-    /* Dark mode */
-    --finora-primary: 59, 130, 246;
-    --finora-primary-dark: 37, 99, 235;
-    --finora-primary-light: 96, 165, 250;
-    --finora-dark-blue: 11, 18, 32;
-    --finora-dark-blue-hover: 15, 26, 46;
-    --finora-light-blue: 30, 58, 95;
-    --finora-green: 34, 197, 94;
-    --finora-green-light: 6, 78, 59;
-    --finora-red: 239, 68, 68;
-    --finora-red-light: 127, 29, 29;
-    --finora-orange: 251, 191, 36;
-    --finora-orange-light: 120, 53, 15;
-    --finora-purple: 168, 85, 247;
-    --finora-purple-light: 59, 7, 100;
-    --finora-bg: 11, 18, 32;
-    --finora-bg-secondary: 17, 25, 40;
-    --finora-bg-tertiary: 26, 36, 56;
-    --finora-text-primary: 241, 245, 249;
-    --finora-text-secondary: 148, 163, 184;
-    --finora-text-muted: 100, 116, 139;
-    --finora-border: 30, 42, 62;
-    --finora-border-strong: 45, 58, 78;
-    --finora-shadow-soft: 0 4px 20px -2px rgba(0, 0, 0, 0.3), 0 2px 6px -1px rgba(0, 0, 0, 0.2);
-    --finora-shadow-soft-lg: 0 10px 25px -3px rgba(0, 0, 0, 0.4), 0 4px 10px -2px rgba(0, 0, 0, 0.3);
-  }
-
   body {
-    background-color: rgb(var(--finora-bg));
-    color: rgb(var(--finora-text-primary));
+    background-color: #F5F7FC;
+    color: #172554;
     font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    transition: background-color 0.3s ease, color 0.3s ease;
   }
 
   /* Custom scrollbar */
@@ -75,60 +18,50 @@
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: rgb(var(--finora-border-strong));
+    background: #CBD5E1;
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: rgb(var(--finora-text-muted));
+    background: #94A3B8;
   }
 
   /* Focus styles */
   *:focus-visible {
-    outline: 2px solid rgb(var(--finora-primary));
+    outline: 2px solid #2563EB;
     outline-offset: 2px;
   }
 
   /* Selection */
   ::selection {
-    background-color: rgb(var(--finora-light-blue));
-    color: rgb(var(--finora-dark-blue));
-  }
-  .dark ::selection {
-    background-color: rgb(var(--finora-light-blue));
-    color: rgb(var(--finora-primary-light));
+    background-color: #EFF6FF;
+    color: #142C53;
   }
 }
 
 @layer components {
   /* Card variants */
   .card {
-    background-color: rgb(var(--finora-bg-secondary));
-    border: 1px solid rgb(var(--finora-border));
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
     border-radius: 14px;
-    box-shadow: var(--finora-shadow-soft);
-  }
-  .dark .card {
-    box-shadow: var(--finora-shadow-soft);
+    box-shadow: 0 4px 20px -2px rgba(20, 44, 83, 0.06), 0 2px 6px -1px rgba(20, 44, 83, 0.04);
   }
 
   .card-hover {
-    background-color: rgb(var(--finora-bg-secondary));
-    border: 1px solid rgb(var(--finora-border));
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
     border-radius: 14px;
-    box-shadow: var(--finora-shadow-soft);
+    box-shadow: 0 4px 20px -2px rgba(20, 44, 83, 0.06), 0 2px 6px -1px rgba(20, 44, 83, 0.04);
     transition: all 0.2s ease;
   }
   .card-hover:hover {
-    box-shadow: var(--finora-shadow-soft-lg);
-    border-color: rgb(var(--finora-border-strong));
-  }
-  .dark .card-hover:hover {
-    box-shadow: var(--finora-shadow-soft-lg);
+    box-shadow: 0 10px 25px -3px rgba(20, 44, 83, 0.08), 0 4px 10px -2px rgba(20, 44, 83, 0.05);
+    border-color: #CBD5E1;
   }
 
   /* Button variants */
   .btn-primary {
-    background-color: rgb(var(--finora-primary));
+    background-color: #2563EB;
     color: white;
     padding: 0.625rem 1rem;
     border-radius: 10px;
@@ -138,20 +71,20 @@
     box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   }
   .btn-primary:hover {
-    background-color: rgb(var(--finora-primary-dark));
+    background-color: #1D4ED8;
   }
   .btn-primary:active {
     transform: scale(0.95);
   }
   .btn-primary:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 2px rgb(var(--finora-primary)), 0 0 0 4px white;
+    box-shadow: 0 0 0 2px #2563EB, 0 0 0 4px white;
   }
 
   .btn-secondary {
-    background-color: rgb(var(--finora-bg-tertiary));
-    color: rgb(var(--finora-text-primary));
-    border: 1px solid rgb(var(--finora-border));
+    background-color: #F1F5F9;
+    color: #172554;
+    border: 1px solid #E2E8F0;
     padding: 0.625rem 1rem;
     border-radius: 10px;
     font-weight: 500;
@@ -159,19 +92,19 @@
     transition: all 0.15s ease;
   }
   .btn-secondary:hover {
-    background-color: rgb(var(--finora-border));
-    color: rgb(var(--finora-text-primary));
+    background-color: #E2E8F0;
+    color: #172554;
   }
   .btn-secondary:active {
     transform: scale(0.95);
   }
   .btn-secondary:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 2px rgb(var(--finora-primary)), 0 0 0 4px rgb(var(--finora-bg));
+    box-shadow: 0 0 0 2px #2563EB, 0 0 0 4px #F5F7FC;
   }
 
   .btn-ghost {
-    color: rgb(var(--finora-text-secondary));
+    color: #64748B;
     padding: 0.5rem 0.75rem;
     border-radius: 10px;
     font-weight: 500;
@@ -179,19 +112,19 @@
     transition: all 0.15s ease;
   }
   .btn-ghost:hover {
-    background-color: rgb(var(--finora-bg-tertiary));
-    color: rgb(var(--finora-text-primary));
+    background-color: #F1F5F9;
+    color: #172554;
   }
   .btn-ghost:active {
     transform: scale(0.95);
   }
   .btn-ghost:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 2px rgb(var(--finora-primary)), 0 0 0 4px rgb(var(--finora-bg));
+    box-shadow: 0 0 0 2px #2563EB, 0 0 0 4px #F5F7FC;
   }
 
   .btn-danger {
-    background-color: rgb(var(--finora-red));
+    background-color: #DC2626;
     color: white;
     padding: 0.625rem 1rem;
     border-radius: 10px;
@@ -201,14 +134,14 @@
     box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   }
   .btn-danger:hover {
-    background-color: rgb(var(--finora-red-dark, 185, 28, 28));
+    background-color: #B91C1C;
   }
   .btn-danger:active {
     transform: scale(0.95);
   }
   .btn-danger:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 2px rgb(var(--finora-red)), 0 0 0 4px white;
+    box-shadow: 0 0 0 2px #DC2626, 0 0 0 4px white;
   }
 
   /* Input styles */
@@ -217,22 +150,18 @@
     padding: 0.625rem 0.875rem;
     font-size: 0.875rem;
     border-radius: 10px;
-    border: 1px solid rgb(var(--finora-border));
-    background-color: rgb(var(--finora-bg-secondary));
-    color: rgb(var(--finora-text-primary));
+    border: 1px solid #E2E8F0;
+    background-color: #FFFFFF;
+    color: #172554;
     transition: all 0.15s ease;
   }
   .input-field::placeholder {
-    color: rgb(var(--finora-text-muted));
+    color: #94A3B8;
   }
   .input-field:focus {
     outline: none;
-    box-shadow: 0 0 0 2px rgb(var(--finora-primary));
+    box-shadow: 0 0 0 2px #2563EB;
     border-color: transparent;
-  }
-  .dark .input-field {
-    background-color: rgb(var(--finora-bg-tertiary));
-    border-color: rgb(var(--finora-border));
   }
 
   /* Badge styles */
@@ -243,44 +172,24 @@
     font-weight: 600;
   }
   .badge-primary {
-    background-color: rgb(var(--finora-light-blue));
-    color: rgb(var(--finora-primary));
-  }
-  .dark .badge-primary {
-    background-color: rgb(var(--finora-light-blue));
-    color: rgb(var(--finora-primary-light));
+    background-color: #EFF6FF;
+    color: #2563EB;
   }
   .badge-green {
-    background-color: rgb(var(--finora-green-light));
-    color: rgb(var(--finora-green));
-  }
-  .dark .badge-green {
-    background-color: rgb(var(--finora-green-light));
-    color: rgb(var(--finora-green));
+    background-color: #DCFCE7;
+    color: #16A34A;
   }
   .badge-red {
-    background-color: rgb(var(--finora-red-light));
-    color: rgb(var(--finora-red));
-  }
-  .dark .badge-red {
-    background-color: rgb(var(--finora-red-light));
-    color: rgb(var(--finora-red));
+    background-color: #FEE2E2;
+    color: #DC2626;
   }
   .badge-orange {
-    background-color: rgb(var(--finora-orange-light));
-    color: rgb(var(--finora-orange));
-  }
-  .dark .badge-orange {
-    background-color: rgb(var(--finora-orange-light));
-    color: rgb(var(--finora-orange));
+    background-color: #FEF3C7;
+    color: #F59E0B;
   }
   .badge-purple {
-    background-color: rgb(var(--finora-purple-light));
-    color: rgb(var(--finora-purple));
-  }
-  .dark .badge-purple {
-    background-color: rgb(var(--finora-purple-light));
-    color: rgb(var(--finora-purple));
+    background-color: #F3F0FF;
+    color: #9333EA;
   }
 }
 

@@ -1,7 +1,6 @@
 import React from 'react';
 import { FinanceProvider, useFinance } from './context/FinanceContext';
 import { AuthProvider, useAuth } from './context/AuthContext';
-import { ThemeProvider } from './context/ThemeContext';
 import { Sidebar } from './components/layout/Sidebar';
 import { Topbar } from './components/layout/Topbar';
 import { BottomNav } from './components/layout/BottomNav';
@@ -58,7 +57,7 @@ const MainLayout: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-finora-bg flex flex-row">
+    <div className="min-h-screen bg-slate-100 flex flex-row">
       {/* Sidebar for Desktop */}
       <Sidebar />
 
@@ -109,8 +108,8 @@ const AuthWrapper: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-finora-bg flex items-center justify-center">
-        <div className="w-10 h-10 border-3 border-finora-primary border-t-transparent rounded-full animate-spin" />
+      <div className="min-h-screen bg-slate-100 flex items-center justify-center">
+        <div className="w-10 h-10 border-3 border-blue-600 border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -120,13 +119,11 @@ const AuthWrapper: React.FC = () => {
 
 export function App() {
   return (
-    <ThemeProvider>
-      <AuthProvider>
-        <FinanceProvider>
-          <AuthWrapper />
-        </FinanceProvider>
-      </AuthProvider>
-    </ThemeProvider>
+    <AuthProvider>
+      <FinanceProvider>
+        <AuthWrapper />
+      </FinanceProvider>
+    </AuthProvider>
   );
 }
 

@@ -65,9 +65,9 @@ export const Sidebar: React.FC = () => {
   ];
 
   return (
-    <aside className="hidden lg:flex flex-col w-64 bg-finora-bgSecondary border-r border-finora-border text-finora-textPrimary h-screen sticky top-0 flex-shrink-0 shadow-soft select-none dark:shadow-soft-dark">
+    <aside className="hidden lg:flex flex-col w-64 bg-white border-r border-slate-200 text-slate-900 h-screen sticky top-0 flex-shrink-0 shadow-sm select-none">
       {/* Brand Header */}
-      <div className="flex items-center justify-between px-6 py-6 border-b border-finora-border">
+      <div className="flex items-center justify-between px-6 py-6 border-b border-slate-200">
         <div className="flex items-center gap-3">
           <img
             src="./pwa-192x192.png"
@@ -77,13 +77,13 @@ export const Sidebar: React.FC = () => {
             className="h-10 w-10 rounded-xl shadow-md flex-shrink-0"
           />
           <div>
-            <h1 className="text-xl font-bold tracking-tight text-finora-textPrimary flex items-center gap-1.5">
+            <h1 className="text-xl font-bold tracking-tight text-slate-900 flex items-center gap-1.5">
               FINORA
-              <span className="text-[10px] font-semibold uppercase px-1.5 py-0.5 rounded bg-finora-primary/20 text-finora-primary">
+              <span className="text-[10px] font-semibold uppercase px-1.5 py-0.5 rounded bg-blue-100 text-blue-700">
                 v1.0
               </span>
             </h1>
-            <p className="text-[11px] text-finora-textMuted font-medium">Personal Finance App</p>
+            <p className="text-[11px] text-slate-500 font-medium">Personal Finance App</p>
           </div>
         </div>
       </div>
@@ -92,7 +92,7 @@ export const Sidebar: React.FC = () => {
       <div className="px-5 pt-5 pb-2">
         <button
           onClick={() => openAddTransactionWithAmount()}
-          className="w-full flex items-center justify-center gap-2 btn-primary"
+          className="w-full flex items-center justify-center gap-2 bg-blue-600 text-white px-4 py-2.5 rounded-xl font-medium hover:bg-blue-700 transition-colors shadow-sm"
         >
           <Plus className="w-4 h-4" />
           <span>Tambah Transaksi</span>
@@ -115,8 +115,8 @@ export const Sidebar: React.FC = () => {
                   }}
                   className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${
                     isActive
-                      ? 'bg-finora-primary text-white shadow-sm'
-                      : 'text-finora-textSecondary hover:bg-finora-bgTeritary hover:text-finora-textPrimary'
+                      ? 'bg-blue-600 text-white shadow-sm'
+                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
                   }`}
                 >
                   <div className="flex items-center gap-3">
@@ -124,9 +124,9 @@ export const Sidebar: React.FC = () => {
                     <span>{item.label}</span>
                   </div>
                   {isTransactionsExpanded ? (
-                    <ChevronDown className="w-4 h-4 text-finora-textMuted" />
+                    <ChevronDown className="w-4 h-4 text-slate-400" />
                   ) : (
-                    <ChevronRight className="w-4 h-4 text-finora-textMuted" />
+                    <ChevronRight className="w-4 h-4 text-slate-400" />
                   )}
                 </button>
 
@@ -137,8 +137,8 @@ export const Sidebar: React.FC = () => {
                       onClick={() => setActivePage('transactions')}
                       className={`w-full text-left text-xs py-1.5 px-2.5 rounded-lg transition-colors ${
                         activePage === 'transactions'
-                          ? 'text-finora-textPrimary font-medium bg-finora-bgTeritary'
-                          : 'text-finora-textSecondary hover:text-finora-textPrimary hover:bg-finora-bgTeritary'
+                          ? 'text-slate-900 font-medium bg-slate-100'
+                          : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
                       }`}
                     >
                       Semua Transaksi
@@ -155,8 +155,8 @@ export const Sidebar: React.FC = () => {
               onClick={() => setActivePage(item.id)}
               className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${
                 isActive
-                  ? 'bg-finora-primary text-white shadow-sm'
-                  : 'text-finora-textSecondary hover:bg-finora-bgTeritary hover:text-finora-textPrimary'
+                  ? 'bg-blue-600 text-white shadow-sm'
+                  : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
               }`}
             >
               <Icon className="w-4 h-4" />
@@ -167,25 +167,25 @@ export const Sidebar: React.FC = () => {
       </nav>
 
       {/* User Profile Footer */}
-      <div className="p-4 border-t border-finora-border bg-finora-bgTeritary">
+      <div className="p-4 border-t border-slate-200 bg-slate-50">
         <div 
           onClick={() => setActivePage('settings')}
-          className="flex items-center gap-3 p-2 rounded-xl hover:bg-finora-border transition-colors cursor-pointer"
+          className="flex items-center gap-3 p-2 rounded-xl hover:bg-slate-200 transition-colors cursor-pointer"
         >
           {userProfile.avatarUrl ? (
             <img
               src={userProfile.avatarUrl}
               alt={userProfile.name}
-              className="w-9 h-9 rounded-full object-cover border border-finora-border"
+              className="w-9 h-9 rounded-full object-cover border border-slate-200"
             />
           ) : (
-            <div className="w-9 h-9 rounded-full bg-finora-bgTeritary text-finora-textPrimary flex items-center justify-center font-bold text-xs border border-finora-border">
+            <div className="w-9 h-9 rounded-full bg-slate-100 text-slate-900 flex items-center justify-center font-bold text-xs border border-slate-200">
               {userProfile.name ? userProfile.name.charAt(0).toUpperCase() : <User className="w-4 h-4" />}
             </div>
           )}
           <div className="flex-1 min-w-0">
-            <p className="text-xs font-semibold text-finora-textPrimary truncate">{userProfile.name || 'Pengguna Finora'}</p>
-            <p className="text-[10px] text-finora-textMuted truncate">Finora Personal</p>
+            <p className="text-xs font-semibold text-slate-900 truncate">{userProfile.name || 'Pengguna Finora'}</p>
+            <p className="text-[10px] text-slate-500 truncate">Finora Personal</p>
           </div>
         </div>
       </div>

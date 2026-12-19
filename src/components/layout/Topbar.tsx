@@ -15,10 +15,10 @@ export const Topbar: React.FC = () => {
   const todayStr = '2026-11-19';
 
   return (
-    <header className="sticky top-0 z-30 bg-finora-bgSecondary/95 backdrop-blur-md border-b border-finora-border px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4 transition-all">
+    <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4 transition-all">
       {/* Search Input */}
       <div className="relative flex-1 max-w-md">
-        <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-finora-textMuted">
+        <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
           <Search className="w-4 h-4" />
         </div>
         <input
@@ -26,22 +26,22 @@ export const Topbar: React.FC = () => {
           value={globalSearchQuery}
           onChange={(e) => setGlobalSearchQuery(e.target.value)}
           placeholder="Cari transaksi, kategori, atau catatan..."
-          className="w-full pl-9 pr-4 py-2 text-xs sm:text-sm input-field"
+          className="w-full pl-9 pr-4 py-2 text-xs sm:text-sm border border-slate-200 bg-white text-slate-900 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 placeholder-slate-400"
         />
       </div>
 
       {/* Right controls */}
       <div className="flex items-center gap-2 sm:gap-4">
         {/* Date Display */}
-        <div className="hidden md:flex items-center gap-1.5 text-xs text-finora-textSecondary bg-finora-bgTeritary px-3 py-1.5 rounded-lg border border-finora-border">
-          <Calendar className="w-3.5 h-3.5 text-finora-primary" />
+        <div className="hidden md:flex items-center gap-1.5 text-xs text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200">
+          <Calendar className="w-3.5 h-3.5 text-blue-600" />
           <span className="font-medium">{formatDateID(todayStr)}</span>
         </div>
 
         {/* Quick Add Button (Mobile/Tablet) */}
         <button
           onClick={() => openAddTransactionWithAmount()}
-          className="lg:hidden flex items-center justify-center p-2 rounded-btn btn-primary"
+          className="lg:hidden flex items-center justify-center p-2 rounded-xl bg-blue-600 text-white hover:bg-blue-700 transition-colors"
           title="Tambah Transaksi"
           aria-label="Tambah Transaksi"
         >
@@ -51,20 +51,20 @@ export const Topbar: React.FC = () => {
         {/* User Profile Button */}
         <button
           onClick={() => setActivePage('settings')}
-          className="flex items-center gap-2 p-1 pl-2 sm:pl-3 pr-1.5 rounded-full hover:bg-finora-bgTeritary transition-all focus:outline-none border border-finora-border"
+          className="flex items-center gap-2 p-1 pl-2 sm:pl-3 pr-1.5 rounded-full hover:bg-slate-100 transition-all focus:outline-none border border-slate-200"
           title="Profil Pengguna & Pengaturan"
         >
-          <span className="text-xs font-semibold text-finora-textPrimary max-w-[120px] truncate hidden sm:inline">
+          <span className="text-xs font-semibold text-slate-900 max-w-[120px] truncate hidden sm:inline">
             {userProfile.name || 'Pengguna'}
           </span>
           {userProfile.avatarUrl ? (
             <img
               src={userProfile.avatarUrl}
               alt={userProfile.name}
-              className="w-7 h-7 rounded-full object-cover border border-finora-border"
+              className="w-7 h-7 rounded-full object-cover border border-slate-200"
             />
           ) : (
-            <div className="w-7 h-7 rounded-full bg-finora-lightBlue text-finora-primary flex items-center justify-center font-bold text-xs">
+            <div className="w-7 h-7 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-xs">
               {userProfile.name ? userProfile.name.charAt(0).toUpperCase() : <User className="w-3.5 h-3.5" />}
             </div>
           )}

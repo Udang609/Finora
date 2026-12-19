@@ -87,14 +87,14 @@ export const BudgetModal: React.FC<BudgetModalProps> = ({
       <form onSubmit={handleSubmit} className="space-y-4">
         {/* Kategori */}
         <div>
-          <label className="block text-xs font-semibold text-finora-textPrimary mb-1">
+          <label className="block text-xs font-semibold text-slate-900 mb-1">
             Kategori Pengeluaran <span className="text-red-500">*</span>
           </label>
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value as Category)}
             disabled={!!editingBudget}
-            className="input-field disabled:bg-finora-bgTeritary disabled:cursor-not-allowed"
+            className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-200 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-slate-100 disabled:cursor-not-allowed"
           >
             {EXPENSE_CATEGORIES.map((cat) => (
               <option key={cat} value={cat}>
@@ -106,11 +106,11 @@ export const BudgetModal: React.FC<BudgetModalProps> = ({
 
         {/* Nominal Anggaran */}
         <div>
-          <label className="block text-xs font-semibold text-finora-textPrimary mb-1">
+          <label className="block text-xs font-semibold text-slate-900 mb-1">
             Batas Nominal Anggaran (IDR) <span className="text-red-500">*</span>
           </label>
           <div className="relative">
-            <span className="absolute left-3.5 top-2.5 text-xs sm:text-sm font-semibold text-finora-textMuted">
+            <span className="absolute left-3.5 top-2.5 text-xs sm:text-sm font-semibold text-slate-400">
               Rp
             </span>
             <input
@@ -118,23 +118,23 @@ export const BudgetModal: React.FC<BudgetModalProps> = ({
               value={amountStr ? new Intl.NumberFormat('id-ID').format(numericAmount) : ''}
               onChange={(e) => setAmountStr(parseNumberInput(e.target.value).toString())}
               placeholder="0"
-              className="input-field pl-10"
+              className="w-full pl-10 pr-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
-          {error && <p className="text-[11px] text-finora-red mt-1">{error}</p>}
+          {error && <p className="text-[11px] text-red-500 mt-1">{error}</p>}
         </div>
 
         {/* Bulan & Tahun */}
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="block text-xs font-semibold text-finora-textPrimary mb-1">
+            <label className="block text-xs font-semibold text-slate-900 mb-1">
               Bulan
             </label>
             <select
               value={month}
               onChange={(e) => setMonth(Number(e.target.value))}
               disabled={!!editingBudget}
-              className="input-field disabled:bg-finora-bgTeritary"
+              className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-200 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-slate-100"
             >
               {INDONESIAN_MONTHS.map((m, idx) => (
                 <option key={m} value={idx + 1}>
@@ -145,14 +145,14 @@ export const BudgetModal: React.FC<BudgetModalProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-finora-textPrimary mb-1">
+            <label className="block text-xs font-semibold text-slate-900 mb-1">
               Tahun
             </label>
             <select
               value={year}
               onChange={(e) => setYear(Number(e.target.value))}
               disabled={!!editingBudget}
-              className="input-field disabled:bg-finora-bgTeritary"
+              className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-200 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-slate-100"
             >
               <option value={2025}>2025</option>
               <option value={2026}>2026</option>
@@ -161,7 +161,7 @@ export const BudgetModal: React.FC<BudgetModalProps> = ({
           </div>
         </div>
 
-        <div className="flex items-center justify-end gap-3 pt-3 border-t border-finora-border">
+        <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-200">
           <Button type="button" variant="outline" size="md" onClick={onClose}>
             Batal
           </Button>

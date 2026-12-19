@@ -18,23 +18,23 @@ export const ToastContainer: React.FC = () => {
             key={toast.id}
             role="status"
             aria-live="polite"
-            className={`pointer-events-auto flex items-center justify-between p-3.5 rounded-xl border shadow-soft-lg card transition-all transform animate-in slide-in-from-bottom-3 duration-200 ${
+            className={`pointer-events-auto flex items-center justify-between p-3.5 rounded-xl border shadow-lg bg-white transition-all transform animate-in slide-in-from-bottom-3 duration-200 ${
               isSuccess
-                ? 'border-finora-green/30'
+                ? 'border-emerald-200'
                 : isError
-                ? 'border-finora-red/30'
-                : 'border-finora-primary/30'
+                ? 'border-red-200'
+                : 'border-blue-200'
             }`}
           >
             <div className="flex items-center gap-3">
-              {isSuccess && <CheckCircle2 className="w-5 h-5 text-finora-green flex-shrink-0" />}
-              {isError && <AlertCircle className="w-5 h-5 text-finora-red flex-shrink-0" />}
-              {!isSuccess && !isError && <Info className="w-5 h-5 text-finora-primary flex-shrink-0" />}
-              <span className="text-xs sm:text-sm font-medium text-finora-textPrimary">{toast.message}</span>
+              {isSuccess && <CheckCircle2 className="w-5 h-5 text-emerald-600 flex-shrink-0" />}
+              {isError && <AlertCircle className="w-5 h-5 text-red-600 flex-shrink-0" />}
+              {!isSuccess && !isError && <Info className="w-5 h-5 text-blue-600 flex-shrink-0" />}
+              <span className="text-xs sm:text-sm font-medium text-slate-900">{toast.message}</span>
             </div>
             <button
               onClick={() => removeToast(toast.id)}
-              className="text-finora-textMuted hover:text-finora-textPrimary p-1 rounded-md transition-colors ml-2"
+              className="text-slate-400 hover:text-slate-600 p-1 rounded-md transition-colors ml-2"
               aria-label="Tutup notifikasi"
             >
               <X className="w-4 h-4" />

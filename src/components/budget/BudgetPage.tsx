@@ -54,10 +54,10 @@ export const BudgetPage: React.FC = () => {
       {/* Header & Actions */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-finora-textPrimary">
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
             Anggaran
           </h2>
-          <p className="text-xs sm:text-sm text-finora-textSecondary mt-1">
+          <p className="text-xs sm:text-sm text-slate-600 mt-1">
             Atur dan kontrol batas pengeluaran bulanan agar keuangan tetap sehat
           </p>
         </div>
@@ -75,17 +75,17 @@ export const BudgetPage: React.FC = () => {
       </div>
 
       {/* Period Selector Bar */}
-      <div className="bg-white rounded-card p-4 border border-finora-border shadow-soft flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-white rounded-xl p-4 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <Calendar className="w-4 h-4 text-finora-primary" />
-          <span className="text-xs sm:text-sm font-semibold text-finora-textPrimary">
+          <Calendar className="w-4 h-4 text-blue-600" />
+          <span className="text-xs sm:text-sm font-semibold text-slate-900">
             Periode:
           </span>
           <div className="flex items-center gap-2">
             <select
               value={selectedMonth}
               onChange={(e) => setSelectedMonth(Number(e.target.value))}
-              className="text-xs sm:text-sm font-medium border border-finora-border rounded-lg px-2.5 py-1.5 bg-finora-bg text-finora-textPrimary focus:outline-none focus:ring-2 focus:ring-finora-primary"
+              className="text-xs sm:text-sm font-medium border border-slate-200 rounded-lg px-2.5 py-1.5 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
               {INDONESIAN_MONTHS.map((m, idx) => (
                 <option key={m} value={idx + 1}>
@@ -96,7 +96,7 @@ export const BudgetPage: React.FC = () => {
             <select
               value={selectedYear}
               onChange={(e) => setSelectedYear(Number(e.target.value))}
-              className="text-xs sm:text-sm font-medium border border-finora-border rounded-lg px-2.5 py-1.5 bg-finora-bg text-finora-textPrimary focus:outline-none focus:ring-2 focus:ring-finora-primary"
+              className="text-xs sm:text-sm font-medium border border-slate-200 rounded-lg px-2.5 py-1.5 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
               <option value={2025}>2025</option>
               <option value={2026}>2026</option>
@@ -105,49 +105,49 @@ export const BudgetPage: React.FC = () => {
           </div>
         </div>
 
-        <span className="text-xs text-finora-textSecondary">
+        <span className="text-xs text-slate-600">
           {activeBudgets.length} kategori dianggarkan
         </span>
       </div>
 
       {/* 3 Summary Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="card card-hover p-5">
-          <span className="text-xs font-semibold uppercase text-finora-textSecondary tracking-wider">
+        <div className="bg-white rounded-xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition-all">
+          <span className="text-xs font-semibold uppercase text-slate-600 tracking-wider">
             Total Budget
           </span>
-          <h3 className="text-xl sm:text-2xl font-bold text-finora-textPrimary mt-1">
+          <h3 className="text-xl sm:text-2xl font-bold text-slate-900 mt-1">
             {formatIDR(totalBudget)}
           </h3>
-          <p className="text-xs text-finora-textSecondary mt-1">
+          <p className="text-xs text-slate-600 mt-1">
             Batas pengeluaran {INDONESIAN_MONTHS[selectedMonth - 1]} {selectedYear}
           </p>
         </div>
 
-        <div className="card card-hover p-5">
-          <span className="text-xs font-semibold uppercase text-finora-textSecondary tracking-wider">
+        <div className="bg-white rounded-xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition-all">
+          <span className="text-xs font-semibold uppercase text-slate-600 tracking-wider">
             Total Pengeluaran
           </span>
-          <h3 className="text-xl sm:text-2xl font-bold text-finora-red mt-1">
+          <h3 className="text-xl sm:text-2xl font-bold text-red-600 mt-1">
             {formatIDR(totalExpense)}
           </h3>
-          <p className="text-xs text-finora-textSecondary mt-1">
+          <p className="text-xs text-slate-600 mt-1">
             {totalBudget > 0 ? `${Math.round((totalExpense / totalBudget) * 100)}% dari batas anggaran` : 'Belum ada anggaran'}
           </p>
         </div>
 
-        <div className="card card-hover p-5">
-          <span className="text-xs font-semibold uppercase text-finora-textSecondary tracking-wider">
+        <div className="bg-white rounded-xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition-all">
+          <span className="text-xs font-semibold uppercase text-slate-600 tracking-wider">
             Sisa Anggaran
           </span>
           <h3
             className={`text-xl sm:text-2xl font-bold mt-1 ${
-              remainingBudget >= 0 ? 'text-finora-green' : 'text-finora-red'
+              remainingBudget >= 0 ? 'text-emerald-600' : 'text-red-600'
             }`}
           >
             {formatIDR(remainingBudget)}
           </h3>
-          <p className="text-xs text-finora-textSecondary mt-1">
+          <p className="text-xs text-slate-600 mt-1">
             {remainingBudget >= 0 ? 'Masih dalam batas aman' : 'Melebihi alokasi anggaran!'}
           </p>
         </div>
@@ -165,7 +165,7 @@ export const BudgetPage: React.FC = () => {
         />
       ) : (
         <div className="space-y-4">
-          <h3 className="text-base font-semibold text-finora-textPrimary">
+          <h3 className="text-base font-semibold text-slate-900">
             Kategori Anggaran
           </h3>
 
@@ -178,26 +178,26 @@ export const BudgetPage: React.FC = () => {
 
               // Status check
               let statusLabel = 'Aman';
-              let statusBadgeClass = 'bg-finora-greenLight text-finora-green border-finora-green';
-              let progressColorClass = 'bg-finora-green';
+              let statusBadgeClass = 'bg-emerald-50 text-emerald-600 border-emerald-200';
+              let progressColorClass = 'bg-emerald-600';
               let StatusIcon = CheckCircle;
 
               if (percentage >= 100) {
                 statusLabel = 'Melebihi anggaran';
-                statusBadgeClass = 'bg-finora-redLight text-finora-red border-finora-red';
-                progressColorClass = 'bg-finora-red';
+                statusBadgeClass = 'bg-red-50 text-red-600 border-red-200';
+                progressColorClass = 'bg-red-600';
                 StatusIcon = AlertCircle;
               } else if (percentage >= 75) {
                 statusLabel = 'Mendekati batas';
-                statusBadgeClass = 'bg-finora-orangeLight text-finora-orange border-finora-orange';
-                progressColorClass = 'bg-finora-orange';
+                statusBadgeClass = 'bg-amber-50 text-amber-600 border-amber-200';
+                progressColorClass = 'bg-amber-500';
                 StatusIcon = AlertTriangle;
               }
 
               return (
                 <div
                   key={b.id}
-                  className="card card-hover p-5 flex flex-col justify-between"
+                  className="bg-white rounded-xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
                 >
                   <div>
                     {/* Card Top: Category & Status */}
@@ -215,16 +215,16 @@ export const BudgetPage: React.FC = () => {
 
                     {/* Spent / Budget numbers */}
                     <div className="flex items-baseline justify-between mb-1.5">
-                      <span className="text-base font-bold text-finora-textPrimary">
+                      <span className="text-base font-bold text-slate-900">
                         {formatIDR(spent)}
                       </span>
-                      <span className="text-xs font-semibold text-finora-textMuted">
+                      <span className="text-xs font-semibold text-slate-500">
                         Target: {formatIDR(b.amount)}
                       </span>
                     </div>
 
                     {/* Progress Bar */}
-                    <div className="w-full bg-finora-border rounded-full h-3 overflow-hidden mb-2">
+                    <div className="w-full bg-slate-200 rounded-full h-3 overflow-hidden mb-2">
                       <div
                         className={`h-full rounded-full transition-all duration-500 ${progressColorClass}`}
                         style={{ width: `${Math.min(100, percentage)}%` }}
@@ -232,10 +232,10 @@ export const BudgetPage: React.FC = () => {
                     </div>
 
                     {/* Details row */}
-                    <div className="flex justify-between text-xs text-finora-textSecondary font-medium">
-                      <span>Progres: <strong className="text-finora-textPrimary">{percentage}%</strong></span>
+                    <div className="flex justify-between text-xs text-slate-600 font-medium">
+                      <span>Progres: <strong className="text-slate-900">{percentage}%</strong></span>
                       <span>
-                        Sisa: <strong className={remaining < 0 ? 'text-finora-red' : 'text-finora-green'}>
+                        Sisa: <strong className={remaining < 0 ? 'text-red-600' : 'text-emerald-600'}>
                           {formatIDR(remaining)}
                         </strong>
                       </span>
@@ -243,17 +243,17 @@ export const BudgetPage: React.FC = () => {
                   </div>
 
                   {/* Actions Footer */}
-                  <div className="flex items-center justify-end gap-2 pt-4 mt-4 border-t border-finora-border">
+                  <div className="flex items-center justify-end gap-2 pt-4 mt-4 border-t border-slate-200">
                     <button
                       onClick={() => handleEdit(b)}
-                      className="p-1.5 text-finora-textMuted hover:text-finora-primary hover:bg-finora-lightBlue dark:hover:bg-finora-bgTeritary rounded-lg transition-colors text-xs flex items-center gap-1 font-medium"
+                      className="p-1.5 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors text-xs flex items-center gap-1 font-medium"
                     >
                       <Edit3 className="w-3.5 h-3.5" />
                       <span>Edit</span>
                     </button>
                     <button
                       onClick={() => setBudgetToDelete(b)}
-                      className="p-1.5 text-finora-textMuted hover:text-finora-red hover:bg-finora-redLight dark:hover:bg-finora-bgTeritary rounded-lg transition-colors text-xs flex items-center gap-1 font-medium"
+                      className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors text-xs flex items-center gap-1 font-medium"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                       <span>Hapus</span>

@@ -30,15 +30,15 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
     <Modal isOpen={isOpen} onClose={onClose} title={title} maxWidth="sm">
       <div className="flex flex-col items-center text-center py-2">
         <div className={`w-12 h-12 rounded-full flex items-center justify-center mb-4 ${
-          variant === 'danger' ? 'bg-finora-redLight text-finora-red' : 'bg-finora-lightBlue text-finora-primary'
+          variant === 'danger' ? 'bg-red-50 text-red-600' : 'bg-blue-50 text-blue-600'
         }`}>
           {variant === 'danger' ? (
-            <Trash2 className="w-6 h-6 text-finora-red" />
+            <Trash2 className="w-6 h-6 text-red-600" />
           ) : (
-            <AlertTriangle className="w-6 h-6 text-finora-primary" />
+            <AlertTriangle className="w-6 h-6 text-blue-600" />
           )}
         </div>
-        <p className="text-sm text-finora-textSecondary leading-relaxed mb-6">
+        <p className="text-sm text-slate-600 leading-relaxed mb-6">
           {message}
         </p>
 

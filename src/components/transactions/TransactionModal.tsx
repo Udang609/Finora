@@ -129,17 +129,17 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
       <form onSubmit={handleSubmit} className="space-y-4">
         {/* Transaction Type Segmented Toggle */}
         <div>
-          <label className="block text-xs font-semibold text-finora-textPrimary mb-1.5">
+          <label className="block text-xs font-semibold text-slate-900 mb-1.5">
             Jenis Transaksi <span className="text-red-500">*</span>
           </label>
-          <div className="grid grid-cols-2 gap-2 p-1 bg-finora-bgTeritary rounded-xl">
+          <div className="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl">
             <button
               type="button"
               onClick={() => handleTypeChange('expense')}
               className={`py-2 text-xs font-bold rounded-lg transition-all ${
                 type === 'expense'
-                  ? 'bg-finora-red text-white shadow-sm'
-                  : 'text-finora-textSecondary hover:text-finora-textPrimary'
+                  ? 'bg-red-600 text-white shadow-sm'
+                  : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               Pengeluaran
@@ -149,8 +149,8 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
               onClick={() => handleTypeChange('income')}
               className={`py-2 text-xs font-bold rounded-lg transition-all ${
                 type === 'income'
-                  ? 'bg-finora-green text-white shadow-sm'
-                  : 'text-finora-textSecondary hover:text-finora-textPrimary'
+                  ? 'bg-emerald-600 text-white shadow-sm'
+                  : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               Pemasukan
@@ -160,7 +160,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
 
         {/* Transaction Title */}
         <div>
-          <label className="block text-xs font-semibold text-finora-textPrimary mb-1">
+          <label className="block text-xs font-semibold text-slate-900 mb-1">
             Nama Transaksi <span className="text-red-500">*</span>
           </label>
           <input
@@ -168,8 +168,8 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="Contoh: Makan Siang, Gaji Bulanan, dsb."
-            className={`w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-btn border ${
-              errors.title ? 'border-red-500 focus:ring-red-400' : 'border-finora-border focus:ring-finora-primary'
+            className={`w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border ${
+              errors.title ? 'border-red-500 focus:ring-red-400' : 'border-slate-200 focus:ring-blue-500'
             } focus:outline-none focus:ring-2`}
           />
           {errors.title && <p className="text-[11px] text-red-500 mt-1">{errors.title}</p>}
@@ -177,11 +177,11 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
 
         {/* Amount */}
         <div>
-          <label className="block text-xs font-semibold text-finora-textPrimary mb-1">
+          <label className="block text-xs font-semibold text-slate-900 mb-1">
             Nominal (IDR) <span className="text-red-500">*</span>
           </label>
           <div className="relative">
-            <span className="absolute left-3.5 top-2.5 text-xs sm:text-sm font-semibold text-finora-textMuted">
+            <span className="absolute left-3.5 top-2.5 text-xs sm:text-sm font-semibold text-slate-400">
               Rp
             </span>
             <input
@@ -189,8 +189,8 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
               value={amountStr ? new Intl.NumberFormat('id-ID').format(numericAmount) : ''}
               onChange={handleAmountChange}
               placeholder="0"
-              className={`w-full pl-10 pr-3.5 py-2.5 text-xs sm:text-sm font-semibold text-finora-textPrimary rounded-btn border ${
-                errors.amount ? 'border-red-500 focus:ring-red-400' : 'border-finora-border focus:ring-finora-primary'
+              className={`w-full pl-10 pr-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 rounded-xl border ${
+                errors.amount ? 'border-red-500 focus:ring-red-400' : 'border-slate-200 focus:ring-blue-500'
               } focus:outline-none focus:ring-2`}
             />
           </div>
@@ -201,13 +201,13 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {/* Category */}
           <div>
-            <label className="block text-xs font-semibold text-finora-textPrimary mb-1">
+            <label className="block text-xs font-semibold text-slate-900 mb-1">
               Kategori <span className="text-red-500">*</span>
             </label>
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value as Category)}
-              className="w-full px-3 py-2.5 text-xs sm:text-sm rounded-btn border border-finora-border bg-white text-finora-textPrimary focus:outline-none focus:ring-2 focus:ring-finora-primary"
+              className="w-full px-3 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-200 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
               {categories.map((cat) => (
                 <option key={cat} value={cat}>
@@ -220,14 +220,14 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
 
           {/* Date */}
           <div>
-            <label className="block text-xs font-semibold text-finora-textPrimary mb-1">
+            <label className="block text-xs font-semibold text-slate-900 mb-1">
               Tanggal <span className="text-red-500">*</span>
             </label>
             <input
               type="date"
               value={date}
               onChange={(e) => setDate(e.target.value)}
-              className="w-full px-3 py-2.5 text-xs sm:text-sm rounded-btn border border-finora-border bg-white text-finora-textPrimary focus:outline-none focus:ring-2 focus:ring-finora-primary"
+              className="w-full px-3 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-200 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
             {errors.date && <p className="text-[11px] text-red-500 mt-1">{errors.date}</p>}
           </div>
@@ -235,7 +235,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
 
         {/* Notes */}
         <div>
-          <label className="block text-xs font-semibold text-finora-textPrimary mb-1">
+          <label className="block text-xs font-semibold text-slate-900 mb-1">
             Catatan (Opsional)
           </label>
           <textarea
@@ -243,12 +243,12 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             placeholder="Tambah catatan pengingat transaksi..."
-            className="w-full px-3.5 py-2 text-xs sm:text-sm rounded-btn border border-finora-border focus:outline-none focus:ring-2 focus:ring-finora-primary"
+            className="w-full px-3.5 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
         </div>
 
         {/* Action Buttons */}
-        <div className="flex items-center justify-end gap-3 pt-3 border-t border-finora-border">
+        <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-200">
           <Button type="button" variant="outline" size="md" onClick={onClose}>
             Batal
           </Button>

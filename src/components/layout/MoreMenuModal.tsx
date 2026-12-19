@@ -27,35 +27,35 @@ export const MoreMenuModal: React.FC<MoreMenuModalProps> = ({ isOpen, onClose })
       label: 'Anggaran',
       description: 'Atur batas pengeluaran bulanan',
       icon: PieChart,
-      color: 'bg-finora-orangeLight text-finora-orange',
+      color: 'bg-amber-100 text-amber-600',
     },
     {
       id: 'savings' as ActivePage,
       label: 'Target Tabungan',
       description: 'Pantau impian & tabunganmu',
       icon: Target,
-      color: 'bg-finora-purpleLight text-finora-purple',
+      color: 'bg-purple-100 text-purple-600',
     },
     {
       id: 'reports' as ActivePage,
       label: 'Laporan Keuangan',
       description: 'Analisis & grafik arus kas',
       icon: BarChart3,
-      color: 'bg-finora-lightBlue text-finora-primary',
+      color: 'bg-blue-100 text-blue-600',
     },
     {
       id: 'calculator' as ActivePage,
       label: 'Kalkulator Keuangan',
       description: 'Hitung cepat & persentase diskon',
       icon: Calculator,
-      color: 'bg-finora-greenLight text-finora-green',
+      color: 'bg-emerald-100 text-emerald-600',
     },
     {
       id: 'settings' as ActivePage,
       label: 'Pengaturan',
       description: 'Profil, mode akses & preferensi',
       icon: Settings,
-      color: 'bg-finora-bgTeritary text-finora-textSecondary',
+      color: 'bg-slate-100 text-slate-600',
     },
   ];
 
@@ -74,15 +74,15 @@ export const MoreMenuModal: React.FC<MoreMenuModalProps> = ({ isOpen, onClose })
       />
 
       {/* Sheet */}
-      <div className="relative w-full card rounded-t-3xl shadow-soft-lg border-t border-finora-border overflow-hidden z-10 animate-in slide-in-from-bottom duration-300 pb-8 pt-4 px-6">
+      <div className="relative w-full bg-white rounded-t-3xl shadow-lg border-t border-slate-200 overflow-hidden z-10 animate-in slide-in-from-bottom duration-300 pb-8 pt-4 px-6">
         {/* Handle bar */}
-        <div className="w-12 h-1.5 bg-finora-border rounded-full mx-auto mb-4" />
+        <div className="w-12 h-1.5 bg-slate-200 rounded-full mx-auto mb-4" />
 
-        <div className="flex items-center justify-between pb-3 border-b border-finora-border mb-3">
-          <h3 className="text-base font-semibold text-finora-textPrimary">Menu Lainnya</h3>
+        <div className="flex items-center justify-between pb-3 border-b border-slate-200 mb-3">
+          <h3 className="text-base font-semibold text-slate-900">Menu Lainnya</h3>
           <button 
             onClick={onClose}
-            className="p-1 rounded-full text-finora-textMuted hover:text-finora-textPrimary hover:bg-finora-bgTeritary"
+            className="p-1 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100"
           >
             <X className="w-5 h-5" />
           </button>
@@ -98,7 +98,7 @@ export const MoreMenuModal: React.FC<MoreMenuModalProps> = ({ isOpen, onClose })
                 key={item.id}
                 onClick={() => handleSelect(item.id)}
                 className={`w-full flex items-center justify-between p-3 rounded-2xl transition-all ${
-                  isActive ? 'bg-finora-lightBlue border border-finora-primary/30' : 'hover:bg-finora-bgTeritary'
+                  isActive ? 'bg-blue-50 border border-blue-200' : 'hover:bg-slate-50'
                 }`}
               >
                 <div className="flex items-center gap-3.5">
@@ -106,15 +106,15 @@ export const MoreMenuModal: React.FC<MoreMenuModalProps> = ({ isOpen, onClose })
                     <Icon className="w-5 h-5" />
                   </div>
                   <div className="text-left">
-                    <p className={`text-sm font-semibold ${isActive ? 'text-finora-primary' : 'text-finora-textPrimary'}`}>
+                    <p className={`text-sm font-semibold ${isActive ? 'text-blue-600' : 'text-slate-900'}`}>
                       {item.label}
                     </p>
-                    <p className="text-xs text-finora-textSecondary">
+                    <p className="text-xs text-slate-500">
                       {item.description}
                     </p>
                   </div>
                 </div>
-                <ChevronRight className="w-4 h-4 text-finora-textMuted" />
+                <ChevronRight className="w-4 h-4 text-slate-400" />
               </button>
             );
           })}

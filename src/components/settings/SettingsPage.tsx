@@ -17,7 +17,6 @@ import {
   WifiOff
 } from 'lucide-react';
 import { useFinance } from '../../context/FinanceContext';
-import { useTheme } from '../../context/ThemeContext';
 import { Button } from '../common/Button';
 import { ConfirmDialog } from '../common/ConfirmDialog';
 import { InstallCard } from '../common/InstallCard';
@@ -36,8 +35,6 @@ export const SettingsPage: React.FC = () => {
     syncStatus,
     syncError
   } = useFinance();
-
-  const { toggleTheme, resolvedTheme } = useTheme();
 
   const [activeTab, setActiveTab] = useState<SettingsTab>('profile');
 
@@ -98,16 +95,16 @@ export const SettingsPage: React.FC = () => {
     <div className="space-y-6 animate-in fade-in duration-200">
       {/* Header */}
       <div>
-        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-finora-textPrimary">
+        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
           Pengaturan
         </h2>
-        <p className="text-xs sm:text-sm text-finora-textSecondary mt-1">
+        <p className="text-xs sm:text-sm text-slate-600 mt-1">
           Kelola profil pengguna, preferensi aplikasi, dan sesi akun
         </p>
       </div>
 
       {/* Tabs: two compact rows on mobile, underline row from tablet up */}
-      <div className="grid grid-cols-2 gap-2 sm:flex sm:gap-4 sm:border-b sm:border-finora-border">
+      <div className="grid grid-cols-2 gap-2 sm:flex sm:gap-4 sm:border-b sm:border-slate-200">
         {[
           { id: 'profile' as SettingsTab, label: 'Profil', icon: User },
           { id: 'preferences' as SettingsTab, label: 'Preferensi', icon: Sliders },
@@ -122,8 +119,8 @@ export const SettingsPage: React.FC = () => {
               onClick={() => setActiveTab(tab.id)}
               className={`flex items-center justify-center gap-2 min-h-[44px] rounded-lg px-3 py-2 text-xs font-medium transition-colors whitespace-nowrap sm:justify-start sm:min-h-0 sm:rounded-none sm:border-b-2 sm:px-1 sm:py-3 sm:text-sm ${
                 isActive
-                  ? 'bg-finora-lightBlue text-finora-primary font-semibold sm:border-finora-primary sm:bg-transparent'
-                  : 'bg-white text-finora-textSecondary hover:text-finora-textPrimary sm:border-transparent sm:bg-transparent'
+                  ? 'bg-blue-50 text-blue-600 font-semibold sm:border-blue-600 sm:bg-transparent'
+                  : 'bg-white text-slate-600 hover:text-slate-900 sm:border-transparent sm:bg-transparent'
               }`}
             >
               <Icon className="w-4 h-4" />
@@ -135,10 +132,10 @@ export const SettingsPage: React.FC = () => {
 
       {/* Tab 1: Profile */}
       {activeTab === 'profile' && (
-        <div className="bg-white rounded-card p-6 border border-finora-border shadow-soft max-w-2xl space-y-6">
+        <div className="bg-white rounded-xl p-6 border border-slate-200 shadow-sm max-w-2xl space-y-6">
           <form onSubmit={handleSaveProfile} className="space-y-5">
             <div>
-              <label className="block text-xs font-semibold text-finora-textPrimary mb-2">
+              <label className="block text-xs font-semibold text-slate-900 mb-2">
                 Foto Profil Anda
               </label>
               <div className="flex flex-col sm:flex-row sm:items-center gap-4 p-4 rounded-xl border border-slate-200 bg-slate-50/60">
@@ -146,7 +143,7 @@ export const SettingsPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="relative group w-20 h-20 rounded-full overflow-hidden flex-shrink-0 border-2 border-finora-primary/30 hover:border-finora-primary transition-all focus:outline-none focus:ring-2 focus:ring-finora-primary/40 shadow-sm"
+                  className="relative group w-20 h-20 rounded-full overflow-hidden flex-shrink-0 border-2 border-blue-600/30 hover:border-blue-600 transition-all focus:outline-none focus:ring-2 focus:ring-blue-600/40 shadow-sm"
                   title="Klik untuk memilih foto dari perangkat Anda"
                   aria-label="Pilih foto profil"
                 >
@@ -157,8 +154,8 @@ export const SettingsPage: React.FC = () => {
                       className="w-full h-full object-cover"
                     />
                   ) : (
-                    <div className="w-full h-full bg-blue-100 text-finora-primary flex flex-col items-center justify-center font-bold text-2xl">
-                      {name.trim() ? name.trim().charAt(0).toUpperCase() : <Camera className="w-7 h-7 text-finora-primary/70" />}
+                    <div className="w-full h-full bg-blue-100 text-blue-600 flex flex-col items-center justify-center font-bold text-2xl">
+                      {name.trim() ? name.trim().charAt(0).toUpperCase() : <Camera className="w-7 h-7 text-blue-600/70" />}
                     </div>
                   )}
 
@@ -174,9 +171,9 @@ export const SettingsPage: React.FC = () => {
                       type="button"
                       onClick={() => fileInputRef.current?.click()}
                       disabled={isProcessingAvatar}
-                      className="px-3.5 py-2 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-finora-textPrimary hover:bg-slate-50 hover:border-slate-300 transition-all flex items-center gap-1.5 shadow-2xs disabled:opacity-60"
+                      className="px-3.5 py-2 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-900 hover:bg-slate-50 hover:border-slate-300 transition-all flex items-center gap-1.5 shadow-sm disabled:opacity-60"
                     >
-                      <Upload className="w-3.5 h-3.5 text-finora-primary" />
+                      <Upload className="w-3.5 h-3.5 text-blue-600" />
                       <span>{avatarUrl ? 'Ganti Foto' : 'Unggah Foto dari Perangkat'}</span>
                     </button>
 
@@ -184,7 +181,7 @@ export const SettingsPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={handleRemoveAvatar}
-                        className="px-3 py-2 rounded-lg text-xs font-medium text-finora-red hover:bg-red-50 transition-colors flex items-center gap-1"
+                        className="px-3 py-2 rounded-lg text-xs font-medium text-red-600 hover:bg-red-50 transition-colors flex items-center gap-1"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                         <span>Hapus Foto</span>
@@ -206,7 +203,7 @@ export const SettingsPage: React.FC = () => {
                   />
 
                   {avatarError && (
-                    <p className="text-xs text-finora-red font-medium">
+                    <p className="text-xs text-red-600 font-medium">
                       {avatarError}
                     </p>
                   )}
@@ -215,7 +212,7 @@ export const SettingsPage: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-finora-textPrimary mb-1">
+              <label className="block text-xs font-semibold text-slate-900 mb-1">
                 Nama Pengguna
               </label>
               <input
@@ -223,7 +220,7 @@ export const SettingsPage: React.FC = () => {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Masukkan nama Anda"
-                className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-btn border border-finora-border focus:outline-none focus:ring-2 focus:ring-finora-primary"
+                className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
 
@@ -238,47 +235,26 @@ export const SettingsPage: React.FC = () => {
 
       {/* Tab 2: Preferences */}
       {activeTab === 'preferences' && (
-        <div className="card card-hover p-6 max-w-2xl space-y-5">
-          <div className="space-y-4 divide-y divide-finora-border">
+        <div className="bg-white rounded-xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition-all max-w-2xl space-y-5">
+          <div className="space-y-4 divide-y divide-slate-200">
             <div className="flex items-center justify-between pt-1">
               <div>
-                <h4 className="text-sm font-semibold text-finora-textPrimary">Mata Uang Baku</h4>
-                <p className="text-xs text-finora-textSecondary">Format baku Finora seluruh transaksi</p>
+                <h4 className="text-sm font-semibold text-slate-900">Mata Uang Baku</h4>
+                <p className="text-xs text-slate-600">Format baku Finora seluruh transaksi</p>
               </div>
-              <span className="px-3 py-1.5 rounded-lg bg-finora-lightBlue text-finora-primary text-xs font-bold border border-finora-primary/20 dark:bg-finora-light-blue dark:text-blue-300">
+              <span className="px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 text-xs font-bold border border-blue-200">
                 IDR (Rupiah Indonesia)
               </span>
             </div>
 
             <div className="flex items-center justify-between pt-4">
               <div>
-                <h4 className="text-sm font-semibold text-finora-textPrimary">Format Tanggal</h4>
-                <p className="text-xs text-finora-textSecondary">Standar penanggalan nasional</p>
+                <h4 className="text-sm font-semibold text-slate-900">Format Tanggal</h4>
+                <p className="text-xs text-slate-600">Standar penanggalan nasional</p>
               </div>
-              <span className="text-xs font-semibold text-finora-textPrimary bg-finora-bgTeritary px-3 py-1.5 rounded-lg border border-finora-border">
+              <span className="text-xs font-semibold text-slate-900 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200">
                 19 November 2026 (DD MMMM YYYY)
               </span>
-            </div>
-
-            <div className="flex items-center justify-between pt-4">
-              <div>
-                <h4 className="text-sm font-semibold text-finora-textPrimary">Tema Tampilan</h4>
-                <p className="text-xs text-finora-textSecondary">Pilih mode tampilan aplikasi</p>
-              </div>
-              <div className="flex items-center gap-3">
-                <label className="relative inline-flex items-center cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={resolvedTheme === 'dark'}
-                    onChange={() => toggleTheme()}
-                    className="sr-only peer"
-                  />
-                  <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-finora-primary/30 dark:peer-focus:ring-finora-primary/50 rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-slate-600 peer-checked:bg-finora-primary"></div>
-                </label>
-                <span className="text-xs font-medium text-finora-textSecondary">
-                  {resolvedTheme === 'dark' ? 'Dark Mode' : 'Light Mode'}
-                </span>
-              </div>
             </div>
           </div>
         </div>
@@ -286,32 +262,32 @@ export const SettingsPage: React.FC = () => {
 
       {/* Tab 3: Account & Session */}
       {activeTab === 'account' && (
-        <div className="card card-hover p-6 max-w-2xl space-y-6">
+        <div className="bg-white rounded-xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition-all max-w-2xl space-y-6">
           {/* Current Session Box */}
-          <div className="p-4 rounded-xl border bg-finora-bgTeritary border-finora-border">
+          <div className="p-4 rounded-xl border bg-slate-100 border-slate-200">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-center gap-3">
                 {userProfile.avatarUrl ? (
                   <img
                     src={userProfile.avatarUrl}
                     alt={userProfile.name}
-                    className="w-12 h-12 rounded-full object-cover border border-finora-border"
+                    className="w-12 h-12 rounded-full object-cover border border-slate-200"
                   />
                 ) : (
-                  <div className="w-12 h-12 rounded-full bg-finora-lightBlue text-finora-primary flex items-center justify-center font-bold text-lg border border-finora-border">
+                  <div className="w-12 h-12 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-lg border border-slate-200">
                     {userProfile.name ? userProfile.name.charAt(0).toUpperCase() : <User className="w-6 h-6" />}
                   </div>
                 )}
                 <div>
                   <div className="flex items-center gap-2">
-                    <h4 className="text-base font-bold text-finora-textPrimary">
+                    <h4 className="text-base font-bold text-slate-900">
                       {userProfile.name || 'Pengguna Finora'}
                     </h4>
-                    <span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-finora-greenLight text-finora-green">
+                    <span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-600">
                       Sesi Aktif
                     </span>
                   </div>
-                  <p className="text-xs text-finora-textSecondary mt-0.5">
+                  <p className="text-xs text-slate-600 mt-0.5">
                     Masuk dengan nama (tanpa email atau nomor HP)
                   </p>
                 </div>
@@ -328,8 +304,8 @@ export const SettingsPage: React.FC = () => {
               </Button>
             </div>
 
-            <div className="mt-4 pt-3 border-t border-finora-border text-xs text-finora-textSecondary flex items-start gap-2">
-              <ShieldCheck className="w-4 h-4 text-finora-green flex-shrink-0 mt-0.5" />
+            <div className="mt-4 pt-3 border-t border-slate-200 text-xs text-slate-600 flex items-start gap-2">
+              <ShieldCheck className="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5" />
               <span>
                 Data keuangan Anda disimpan 100% secara lokal pada perangkat ini. Privasi Anda terjaga tanpa membutuhkan kata sandi, email, ataupun nomor telepon.
               </span>
@@ -338,17 +314,17 @@ export const SettingsPage: React.FC = () => {
 
           {/* Quick Actions */}
           <div className="space-y-3 pt-2">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-finora-textMuted">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
               Pengelolaan Data & Reset
             </h4>
 
             {/* Clear All Data */}
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-3.5 rounded-xl border border-finora-border bg-finora-bgSecondary gap-3">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-3.5 rounded-xl border border-slate-200 bg-white gap-3">
               <div>
-                <p className="text-xs sm:text-sm font-semibold text-finora-textPrimary">
+                <p className="text-xs sm:text-sm font-semibold text-slate-900">
                   Bersihkan Semua Catatan Keuangan
                 </p>
-                <p className="text-xs text-finora-textSecondary">
+                <p className="text-xs text-slate-600">
                   Mengosongkan seluruh riwayat transaksi, anggaran, dan tabungan agar benar-benar bersih
                 </p>
               </div>
@@ -356,7 +332,7 @@ export const SettingsPage: React.FC = () => {
                 type="button"
                 variant="outline"
                 size="sm"
-                leftIcon={<RotateCcw className="w-3.5 h-3.5 text-finora-textMuted" />}
+                leftIcon={<RotateCcw className="w-3.5 h-3.5 text-slate-500" />}
                 onClick={() => setIsResetConfirmOpen(true)}
               >
                 Bersihkan Data
@@ -365,46 +341,46 @@ export const SettingsPage: React.FC = () => {
 
             {/* Cloud Sync */}
             <div className="space-y-3 pt-2">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-finora-textMuted">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
                 Sinkronisasi Cloud (Multi-Perangkat)
               </h4>
-              <div className="p-3.5 rounded-xl border border-finora-border bg-finora-bgSecondary">
+              <div className="p-3.5 rounded-xl border border-slate-200 bg-white">
                 <div className="flex items-start gap-3 mb-3">
                   {isSyncEnabled ? (
-                    <Cloud className="w-6 h-6 text-finora-primary flex-shrink-0 mt-0.5" />
+                    <Cloud className="w-6 h-6 text-blue-600 flex-shrink-0 mt-0.5" />
                   ) : (
-                    <CloudOff className="w-6 h-6 text-finora-textMuted flex-shrink-0 mt-0.5" />
+                    <CloudOff className="w-6 h-6 text-slate-500 flex-shrink-0 mt-0.5" />
                   )}
                   <div className="flex-1 min-w-0">
-                    <p className="text-xs sm:text-sm font-semibold text-finora-textPrimary">
+                    <p className="text-xs sm:text-sm font-semibold text-slate-900">
                       {isSyncEnabled ? 'Sinkronisasi Aktif' : 'Sinkronisasi Nonaktif'}
                     </p>
-                    <p className="text-xs text-finora-textSecondary mt-0.5">
+                    <p className="text-xs text-slate-600 mt-0.5">
                       {isSyncEnabled
                         ? 'Data disinkronkan ke Firebase secara real-time. Buka di perangkat lain dengan nama yang sama.'
                         : 'Data hanya tersimpan lokal di perangkat ini. Aktifkan untuk akses dari HP, laptop, atau tablet lain.'}
                     </p>
                     {syncError && (
-                      <p className="text-xs text-finora-red mt-1.5 flex items-center gap-1">
+                      <p className="text-xs text-red-600 mt-1.5 flex items-center gap-1">
                         <AlertCircle className="w-3.5 h-3.5" />
                         <span>{syncError}</span>
                       </p>
                     )}
                     {syncStatus === 'syncing' && (
-                      <p className="text-xs text-finora-orange mt-1.5 flex items-center gap-1">
+                      <p className="text-xs text-amber-600 mt-1.5 flex items-center gap-1">
                         <WifiOff className="w-3.5 h-3.5 animate-spin" />
                         <span>Menyinkronkan...</span>
                       </p>
                     )}
                     {syncStatus === 'error' && !syncError && (
-                      <p className="text-xs text-finora-red mt-1.5 flex items-center gap-1">
+                      <p className="text-xs text-red-600 mt-1.5 flex items-center gap-1">
                         <AlertCircle className="w-3.5 h-3.5" />
                         <span>Kesalahan sinkronisasi. Periksa koneksi atau konfigurasi Firebase.</span>
                       </p>
                     )}
                   </div>
                 </div>
-                <div className="flex items-center justify-between pt-2 border-t border-finora-border">
+                <div className="flex items-center justify-between pt-2 border-t border-slate-200">
                   <div className="flex items-center gap-2">
                     <input
                       type="checkbox"
@@ -412,22 +388,22 @@ export const SettingsPage: React.FC = () => {
                       checked={isSyncEnabled}
                       onChange={(e) => setSyncEnabled(e.target.checked)}
                       disabled={syncStatus === 'syncing'}
-                      className="w-4.5 h-4.5 rounded border-finora-border text-finora-primary focus:ring-finora-primary focus:ring-2"
+                      className="w-4.5 h-4.5 rounded border-slate-200 text-blue-600 focus:ring-blue-500 focus:ring-2"
                     />
-                    <label htmlFor="sync-toggle" className="text-xs font-medium text-finora-textPrimary cursor-pointer select-none">
+                    <label htmlFor="sync-toggle" className="text-xs font-medium text-slate-900 cursor-pointer select-none">
                       Aktifkan Sinkronisasi Cloud
                     </label>
                   </div>
                   <span className={`text-[10px] uppercase font-bold px-2 py-0.5 rounded-full ${
                     isSyncEnabled
-                      ? 'bg-finora-greenLight text-finora-green'
-                      : 'bg-finora-bgTeritary text-finora-textMuted'
+                      ? 'bg-emerald-50 text-emerald-600'
+                      : 'bg-slate-100 text-slate-500'
                   }`}>
                     {isSyncEnabled ? 'Aktif' : 'Mati'}
                   </span>
                 </div>
-                <p className="text-[10px] text-finora-textMuted mt-2 leading-relaxed">
-                  Menggunakan Firebase Firestore (gratis hingga 1 GB/bulan). Konfigurasi di file <code className="font-mono bg-finora-bgTeritary px-1 rounded">.env</code> (lihat <code className="font-mono bg-finora-bgTeritary px-1 rounded">.env.example</code>).
+                <p className="text-[10px] text-slate-500 mt-2 leading-relaxed">
+                  Menggunakan Firebase Firestore (gratis hingga 1 GB/bulan). Konfigurasi di file <code className="font-mono bg-slate-100 px-1 rounded">.env</code> (lihat <code className="font-mono bg-slate-100 px-1 rounded">.env.example</code>).
                 </p>
               </div>
             </div>
@@ -437,60 +413,60 @@ export const SettingsPage: React.FC = () => {
 
       {/* Tab 4: About & Acceptance Criteria */}
       {activeTab === 'about' && (
-        <div className="card card-hover p-6 max-w-2xl space-y-6">
+        <div className="bg-white rounded-xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition-all max-w-2xl space-y-6">
           <InstallCard />
 
           <div>
-            <h3 className="text-lg font-bold text-finora-textPrimary flex items-center gap-2">
+            <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
               FINORA: Personal Finance App
-              <span className="text-xs font-semibold px-2 py-0.5 rounded bg-finora-lightBlue text-finora-primary">
+              <span className="text-xs font-semibold px-2 py-0.5 rounded bg-blue-50 text-blue-600">
                 v1.0
               </span>
             </h3>
-            <p className="text-xs text-finora-textSecondary mt-1 leading-relaxed">
+            <p className="text-xs text-slate-600 mt-1 leading-relaxed">
               Finora adalah aplikasi pengelolaan keuangan pribadi yang membantu pengguna mencatat pemasukan, pengeluaran, mengatur anggaran, membuat target tabungan, serta menganalisis kondisi keuangan.
             </p>
           </div>
 
           {/* Acceptance Criteria Status (Bab 10) */}
-          <div className="border border-finora-border rounded-xl p-4 bg-finora-bgTeritary">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-finora-textPrimary mb-3 flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-finora-green" />
+          <div className="border border-slate-200 rounded-xl p-4 bg-slate-100">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3 flex items-center gap-1.5">
+              <CheckCircle2 className="w-4 h-4 text-emerald-600" />
               Design Acceptance Criteria (Bab 10)
             </h4>
-            <ul className="text-xs space-y-2 text-finora-textSecondary">
+            <ul className="text-xs space-y-2 text-slate-600">
               <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-finora-green flex-shrink-0" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" />
                 <span>Semua halaman utama (Dashboard, Transaksi, Anggaran, Tabungan, Laporan, Kalkulator, Pengaturan) tersedia.</span>
               </li>
               <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-finora-green flex-shrink-0" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" />
                 <span>Tampilan Web (Sidebar) dan Mobile (Bottom Navigation) responsif.</span>
               </li>
               <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-finora-green flex-shrink-0" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" />
                 <span>Palet warna dan tipografi Inter konsisten dengan spesifikasi Finora v1.0.</span>
               </li>
               <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-finora-green flex-shrink-0" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" />
                 <span>Mata uang konsisten Rupiah (IDR) dengan pemisah ribuan titik.</span>
               </li>
               <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-finora-green flex-shrink-0" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" />
                 <span>Form transaksi memiliki semua field dan validasi data.</span>
               </li>
               <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-finora-green flex-shrink-0" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" />
                 <span>Anggaran memiliki indikator progres (Aman 0-74%, Mendekati 75-99%, Melebihi 100%+).</span>
               </li>
               <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-finora-green flex-shrink-0" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" />
                 <span>Kalkulator keuangan terintegrasi dengan aksi langsung isi transaksi.</span>
               </li>
             </ul>
           </div>
 
-          <div className="pt-2 text-xs text-finora-textMuted flex items-center justify-between">
+          <div className="pt-2 text-xs text-slate-500 flex items-center justify-between">
             <span>© 2026 Finora Product Team. All rights reserved.</span>
             <span>Document Status: Specification v1.0</span>
           </div>

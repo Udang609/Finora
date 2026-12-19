@@ -11,14 +11,14 @@ export const BottomNav: React.FC = () => {
 
   return (
     <>
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-finora-bgSecondary/95 backdrop-blur-md border-t border-finora-border px-4 py-2 flex items-center justify-around shadow-soft-lg">
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 px-4 py-2 flex items-center justify-around shadow-lg">
         {/* Dashboard */}
         <button
           onClick={() => setActivePage('dashboard')}
           className={`flex flex-col items-center justify-center py-1 px-3 rounded-xl transition-all ${
             activePage === 'dashboard'
-              ? 'text-finora-primary font-semibold'
-              : 'text-finora-textSecondary hover:text-finora-textPrimary'
+              ? 'text-blue-600 font-semibold'
+              : 'text-slate-500 hover:text-slate-700'
           }`}
         >
           <LayoutDashboard className={`w-5 h-5 ${activePage === 'dashboard' ? 'stroke-[2.5]' : ''}`} />
@@ -28,7 +28,7 @@ export const BottomNav: React.FC = () => {
         {/* Center Floating Plus Button */}
         <button
           onClick={() => openAddTransactionWithAmount()}
-          className="flex items-center justify-center -mt-5 w-12 h-12 rounded-full bg-finora-primary text-white shadow-soft-lg hover:bg-finora-primaryDark active:scale-95 transition-all"
+          className="flex items-center justify-center -mt-5 w-12 h-12 rounded-full bg-blue-600 text-white shadow-lg hover:bg-blue-700 active:scale-95 transition-all"
           aria-label="Tambah Transaksi"
         >
           <Plus className="w-6 h-6" />
@@ -39,8 +39,8 @@ export const BottomNav: React.FC = () => {
           onClick={() => setActivePage('transactions')}
           className={`flex flex-col items-center justify-center py-1 px-3 rounded-xl transition-all ${
             activePage === 'transactions'
-              ? 'text-finora-primary font-semibold'
-              : 'text-finora-textSecondary hover:text-finora-textPrimary'
+              ? 'text-blue-600 font-semibold'
+              : 'text-slate-500 hover:text-slate-700'
           }`}
         >
           <ArrowLeftRight className={`w-5 h-5 ${activePage === 'transactions' ? 'stroke-[2.5]' : ''}`} />
@@ -52,8 +52,8 @@ export const BottomNav: React.FC = () => {
           onClick={() => setIsMoreOpen(true)}
           className={`flex flex-col items-center justify-center py-1 px-3 rounded-xl transition-all ${
             isMoreActive
-              ? 'text-finora-primary font-semibold'
-              : 'text-finora-textSecondary hover:text-finora-textPrimary'
+              ? 'text-blue-600 font-semibold'
+              : 'text-slate-500 hover:text-slate-700'
           }`}
         >
           <MoreHorizontal className={`w-5 h-5 ${isMoreActive ? 'stroke-[2.5]' : ''}`} />

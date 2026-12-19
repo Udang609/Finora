@@ -21,7 +21,7 @@ export const Button: React.FC<ButtonProps> = ({
   disabled,
   ...props
 }) => {
-  const baseStyles = 'inline-flex items-center justify-center font-medium transition-all duration-200 rounded-btn focus:outline-none focus:ring-2 focus:ring-offset-2 active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed disabled:active:scale-100';
+  const baseStyles = 'inline-flex items-center justify-center font-medium transition-all duration-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-offset-2 active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed disabled:active:scale-100';
 
   const sizeStyles = {
     sm: 'px-3 py-1.5 text-xs gap-1.5',
@@ -30,12 +30,12 @@ export const Button: React.FC<ButtonProps> = ({
   };
 
   const variantStyles = {
-    primary: 'bg-finora-primary hover:bg-finora-primaryDark text-white shadow-sm focus:ring-finora-primary',
-    secondary: 'bg-finora-lightBlue text-finora-primary hover:bg-blue-100 focus:ring-finora-primary',
-    danger: 'bg-finora-red hover:bg-red-700 text-white shadow-sm focus:ring-finora-red',
-    ghost: 'text-finora-textSecondary hover:bg-slate-100 hover:text-finora-textPrimary focus:ring-slate-300',
-    outline: 'border border-finora-border text-finora-textPrimary hover:bg-slate-50 focus:ring-finora-primary',
-    success: 'bg-finora-green hover:bg-green-700 text-white shadow-sm focus:ring-finora-green',
+    primary: 'bg-blue-600 hover:bg-blue-700 text-white shadow-sm focus:ring-blue-500',
+    secondary: 'bg-blue-50 text-blue-600 hover:bg-blue-100 focus:ring-blue-500',
+    danger: 'bg-red-600 hover:bg-red-700 text-white shadow-sm focus:ring-red-500',
+    ghost: 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 focus:ring-slate-300',
+    outline: 'border border-slate-200 text-slate-900 hover:bg-slate-50 focus:ring-blue-500',
+    success: 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm focus:ring-emerald-500',
   };
 
   return (
