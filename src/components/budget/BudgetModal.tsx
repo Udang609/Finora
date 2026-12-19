@@ -21,8 +21,8 @@ export const BudgetModal: React.FC<BudgetModalProps> = ({
   isOpen,
   onClose,
   editingBudget,
-  defaultMonth = 11,
-  defaultYear = 2026,
+  defaultMonth = new Date().getMonth() + 1,
+  defaultYear = new Date().getFullYear(),
 }) => {
   const { addBudget, updateBudget } = useFinance();
 
@@ -31,6 +31,10 @@ export const BudgetModal: React.FC<BudgetModalProps> = ({
   const [month, setMonth] = useState(defaultMonth);
   const [year, setYear] = useState(defaultYear);
   const [error, setError] = useState('');
+
+  const yearOptions = Array.from(
+    new Set([defaultYear - 1, defaultYear, defaultYear + 1, year])
+  ).sort((a, b) => a - b);
 
   useEffect(() => {
     if (editingBudget) {
@@ -154,9 +158,11 @@ export const BudgetModal: React.FC<BudgetModalProps> = ({
               disabled={!!editingBudget}
               className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-200 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-slate-100"
             >
-              <option value={2025}>2025</option>
-              <option value={2026}>2026</option>
-              <option value={2027}>2027</option>
+              {yearOptions.map((y) => (
+                <option key={y} value={y}>
+                  {y}
+                </option>
+              ))}
             </select>
           </div>
         </div>

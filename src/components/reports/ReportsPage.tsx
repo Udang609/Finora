@@ -23,7 +23,7 @@ import {
   ArrowDownRight
 } from 'lucide-react';
 import { useFinance } from '../../context/FinanceContext';
-import { formatIDR } from '../../utils/formatters';
+import { formatIDR, SHORT_MONTHS_ID, toISODate } from '../../utils/formatters';
 import type { Transaction } from '../../types';
 
 type ReportPeriod = 'today' | 'week' | 'month' | 'year' | 'custom';
@@ -33,6 +33,20 @@ const DAY_MS = 86400000;
 const parseISODate = (value: string) => {
   const [y, m, d] = value.split('-').map(Number);
   return new Date(Date.UTC(y, m - 1, d));
+};
+
+// Minggu berjalan: Minggu s.d. Sabtu (waktu lokal)
+const getWeekRange = (base = new Date()) => {
+  const start = new Date(base.getFullYear(), base.getMonth(), base.getDate() - base.getDay());
+  const end = new Date(base.getFullYear(), base.getMonth(), base.getDate() - base.getDay() + 6);
+  return { startISO: toISODate(start), endISO: toISODate(end) };
+};
+
+// Bulan berjalan: tanggal 1 s.d. akhir bulan (waktu lokal)
+const getMonthRange = (base = new Date()) => {
+  const start = new Date(base.getFullYear(), base.getMonth(), 1);
+  const end = new Date(base.getFullYear(), base.getMonth() + 1, 0);
+  return { startISO: toISODate(start), endISO: toISODate(end) };
 };
 
 interface ChartBucket {
@@ -59,7 +73,7 @@ const buildBarChartData = (
   }
 
   if (period === 'week') {
-    const start = parseISODate('2026-11-15');
+    const start = parseISODate(getWeekRange().startISO);
     const dayNames = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
     buckets = Array.from({ length: 7 }, (_, i) => {
       const date = new Date(start.getTime() + i * DAY_MS);
@@ -91,8 +105,7 @@ const buildBarChartData = (
   }
 
   if (period === 'year') {
-    const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
-    buckets = monthNames.map((name) => ({ name, Pemasukan: 0, Pengeluaran: 0 }));
+    buckets = SHORT_MONTHS_ID.map((name) => ({ name, Pemasukan: 0, Pengeluaran: 0 }));
     transactions.forEach((tx) => {
       const index = Number(tx.date.substring(5, 7)) - 1;
       if (index >= 0 && index < 12) {
@@ -140,24 +153,29 @@ export const ReportsPage: React.FC = () => {
   const { transactions } = useFinance();
 
   const [period, setPeriod] = useState<ReportPeriod>('month');
-  const [customStartDate, setCustomStartDate] = useState('2026-11-01');
-  const [customEndDate, setCustomEndDate] = useState('2026-11-30');
+  const [customStartDate, setCustomStartDate] = useState(() => getMonthRange().startISO);
+  const [customEndDate, setCustomEndDate] = useState(() => getMonthRange().endISO);
 
   // Filter transactions according to selected period
   const filteredTransactions = useMemo(() => {
+    const now = new Date();
+    const todayISO = toISODate(now);
+    const weekRange = getWeekRange(now);
+    const monthKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+    const yearKey = String(now.getFullYear());
+
     return transactions.filter((tx) => {
       if (period === 'today') {
-        return tx.date === '2026-11-19';
+        return tx.date === todayISO;
       }
       if (period === 'week') {
-        // Between Nov 15 and Nov 21 2026
-        return tx.date >= '2026-11-15' && tx.date <= '2026-11-21';
+        return tx.date >= weekRange.startISO && tx.date <= weekRange.endISO;
       }
       if (period === 'month') {
-        return tx.date.startsWith('2026-11');
+        return tx.date.startsWith(monthKey);
       }
       if (period === 'year') {
-        return tx.date.startsWith('2026');
+        return tx.date.startsWith(yearKey);
       }
       if (period === 'custom') {
         return tx.date >= customStartDate && tx.date <= customEndDate;

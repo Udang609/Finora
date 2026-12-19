@@ -1,7 +1,7 @@
 import React from 'react';
 import { Search, Plus, User, Calendar } from 'lucide-react';
 import { useFinance } from '../../context/FinanceContext';
-import { formatDateID } from '../../utils/formatters';
+import { formatDateID, getTodayISO } from '../../utils/formatters';
 
 export const Topbar: React.FC = () => {
   const { 
@@ -12,7 +12,7 @@ export const Topbar: React.FC = () => {
     setActivePage
   } = useFinance();
 
-  const todayStr = '2026-11-19';
+  const todayStr = getTodayISO();
 
   return (
     <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4 transition-all">

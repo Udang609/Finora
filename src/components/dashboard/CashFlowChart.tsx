@@ -11,7 +11,7 @@ import {
 } from 'recharts';
 import { TrendingUp, ArrowUpRight, BarChart2 } from 'lucide-react';
 import { useFinance } from '../../context/FinanceContext';
-import { formatIDR } from '../../utils/formatters';
+import { formatIDR, SHORT_MONTHS_ID } from '../../utils/formatters';
 
 interface CustomTooltipProps {
   active?: boolean;
@@ -31,7 +31,7 @@ const CustomTooltip: React.FC<CustomTooltipProps> = ({ active, payload, label })
         fontSize: '12px',
         color: '#172554',
       }}>
-        <p style={{ fontWeight: 600, marginBottom: '8px', color: '#172554' }}>{label} 2026</p>
+        <p style={{ fontWeight: 600, marginBottom: '8px', color: '#172554' }}>{label}</p>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
           <p style={{ display: 'flex', justifyContent: 'space-between', gap: '16px', margin: 0, color: '#16A34A', fontWeight: 500 }}>
             <span>Pemasukan:</span>
@@ -48,19 +48,22 @@ const CustomTooltip: React.FC<CustomTooltipProps> = ({ active, payload, label })
   return null;
 };
 
-const MONTHS_CONFIG = [
-  { key: '2026-07', name: 'Jul' },
-  { key: '2026-08', name: 'Agu' },
-  { key: '2026-09', name: 'Sep' },
-  { key: '2026-10', name: 'Okt' },
-  { key: '2026-11', name: 'Nov' },
-];
-
 export const CashFlowChart: React.FC = () => {
   const { transactions, setActivePage } = useFinance();
 
+  const monthsConfig = useMemo(() => {
+    const now = new Date();
+    return Array.from({ length: 5 }, (_, i) => {
+      const d = new Date(now.getFullYear(), now.getMonth() - (4 - i), 1);
+      return {
+        key: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`,
+        name: SHORT_MONTHS_ID[d.getMonth()],
+      };
+    });
+  }, []);
+
   const data = useMemo(() => {
-    return MONTHS_CONFIG.map(({ key, name }) => {
+    return monthsConfig.map(({ key, name }) => {
       const monthlyIncome = transactions
         .filter((t) => t.type === 'income' && t.date.startsWith(key))
         .reduce((sum, t) => sum + t.amount, 0);
@@ -75,7 +78,7 @@ export const CashFlowChart: React.FC = () => {
         Pengeluaran: monthlyExpense,
       };
     });
-  }, [transactions]);
+  }, [transactions, monthsConfig]);
 
   const hasAnyData = useMemo(() => {
     return data.some((m) => m.Pemasukan > 0 || m.Pengeluaran > 0);

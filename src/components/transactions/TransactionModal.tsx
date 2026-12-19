@@ -6,7 +6,8 @@ import type { TransactionType, Category, Transaction } from '../../types';
 import { 
   INCOME_CATEGORIES, 
   EXPENSE_CATEGORIES, 
-  parseNumberInput 
+  parseNumberInput,
+  getTodayISO
 } from '../../utils/formatters';
 
 interface TransactionModalProps {
@@ -28,7 +29,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
   const [type, setType] = useState<TransactionType>('expense');
   const [amountStr, setAmountStr] = useState('');
   const [category, setCategory] = useState<Category>('Makanan & Minuman');
-  const [date, setDate] = useState('2026-11-19');
+  const [date, setDate] = useState(getTodayISO());
   const [notes, setNotes] = useState('');
 
   // Validation errors
@@ -47,7 +48,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
       setType('expense');
       setAmountStr(initialAmount ? initialAmount.toString() : '');
       setCategory('Makanan & Minuman');
-      setDate('2026-11-19');
+      setDate(getTodayISO());
       setNotes('');
     }
     setErrors({});

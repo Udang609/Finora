@@ -21,6 +21,7 @@ import { Button } from '../common/Button';
 import { ConfirmDialog } from '../common/ConfirmDialog';
 import { InstallCard } from '../common/InstallCard';
 import { processAvatarFile } from '../../utils/imageHelper';
+import { formatDateID, getTodayISO } from '../../utils/formatters';
 
 type SettingsTab = 'profile' | 'preferences' | 'account' | 'about';
 
@@ -253,7 +254,7 @@ export const SettingsPage: React.FC = () => {
                 <p className="text-xs text-slate-600">Standar penanggalan nasional</p>
               </div>
               <span className="text-xs font-semibold text-slate-900 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200">
-                19 November 2026 (DD MMMM YYYY)
+                {formatDateID(getTodayISO())} (DD MMMM YYYY)
               </span>
             </div>
           </div>
@@ -467,7 +468,7 @@ export const SettingsPage: React.FC = () => {
           </div>
 
           <div className="pt-2 text-xs text-slate-500 flex items-center justify-between">
-            <span>© 2026 Finora Product Team. All rights reserved.</span>
+            <span>© {new Date().getFullYear()} Finora Product Team. All rights reserved.</span>
             <span>Document Status: Specification v1.0</span>
           </div>
         </div>

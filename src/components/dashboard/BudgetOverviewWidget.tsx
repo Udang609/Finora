@@ -1,13 +1,14 @@
 import React from 'react';
 import { PieChart as PieIcon, ArrowUpRight } from 'lucide-react';
 import { useFinance } from '../../context/FinanceContext';
-import { formatIDR } from '../../utils/formatters';
+import { formatIDR, INDONESIAN_MONTHS } from '../../utils/formatters';
 
 export const BudgetOverviewWidget: React.FC = () => {
   const { budgets, getSpentByCategory, setActivePage } = useFinance();
 
-  const currentMonth = 11;
-  const currentYear = 2026;
+  const now = new Date();
+  const currentMonth = now.getMonth() + 1;
+  const currentYear = now.getFullYear();
 
   const currentBudgets = budgets.filter((b) => b.month === currentMonth && b.year === currentYear);
 
@@ -29,7 +30,7 @@ export const BudgetOverviewWidget: React.FC = () => {
               Ringkasan Anggaran
             </h3>
             <p className="text-xs text-slate-600 mt-0.5">
-              Periode November 2026
+              Periode {INDONESIAN_MONTHS[currentMonth - 1]} {currentYear}
             </p>
           </div>
           <button

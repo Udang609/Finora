@@ -20,8 +20,10 @@ import type { Budget } from '../../types';
 export const BudgetPage: React.FC = () => {
   const { budgets, getSpentByCategory, deleteBudget } = useFinance();
 
-  const [selectedMonth, setSelectedMonth] = useState(11); // November
-  const [selectedYear, setSelectedYear] = useState(2026);
+  const now = new Date();
+  const [selectedMonth, setSelectedMonth] = useState(now.getMonth() + 1);
+  const [selectedYear, setSelectedYear] = useState(now.getFullYear());
+  const yearOptions = [now.getFullYear() - 1, now.getFullYear(), now.getFullYear() + 1];
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingBudget, setEditingBudget] = useState<Budget | null>(null);
@@ -98,9 +100,11 @@ export const BudgetPage: React.FC = () => {
               onChange={(e) => setSelectedYear(Number(e.target.value))}
               className="text-xs sm:text-sm font-medium border border-slate-200 rounded-lg px-2.5 py-1.5 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
-              <option value={2025}>2025</option>
-              <option value={2026}>2026</option>
-              <option value={2027}>2027</option>
+              {yearOptions.map((year) => (
+                <option key={year} value={year}>
+                  {year}
+                </option>
+              ))}
             </select>
           </div>
         </div>

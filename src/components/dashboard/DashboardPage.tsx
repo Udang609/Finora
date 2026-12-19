@@ -8,7 +8,7 @@ import {
   ScanLine
 } from 'lucide-react';
 import { useFinance } from '../../context/FinanceContext';
-import { formatIDR } from '../../utils/formatters';
+import { formatIDR, INDONESIAN_MONTHS } from '../../utils/formatters';
 import { Button } from '../common/Button';
 import { SummaryCard } from './SummaryCard';
 import { CashFlowChart } from './CashFlowChart';
@@ -32,6 +32,9 @@ export const DashboardPage: React.FC = () => {
   const [selectedTx, setSelectedTx] = useState<Transaction | null>(null);
   const [isScannerOpen, setIsScannerOpen] = useState(false);
 
+  const now = new Date();
+  const currentMonthLabel = `${INDONESIAN_MONTHS[now.getMonth()]} ${now.getFullYear()}`;
+
   const handleScannerSave = (transactions: Omit<Transaction, 'id' | 'createdAt'>[]) => {
     transactions.forEach(tx => addTransaction(tx));
   };
@@ -45,7 +48,7 @@ export const DashboardPage: React.FC = () => {
             Dashboard Keuangan
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 mt-1">
-            Ringkasan kondisi keuangan bulan November 2026
+            Ringkasan kondisi keuangan bulan {currentMonthLabel}
           </p>
         </div>
         <div className="flex items-center gap-3">
